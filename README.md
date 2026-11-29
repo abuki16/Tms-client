@@ -6,7 +6,7 @@ A modern Single Page Application (SPA) built with Angular delivering dedicated r
 
 - **Framework**: Angular (Standalone Components, Signals, Zoneless Change Detection)
 - **State Management**: Angular Signals & RxJS
-- **UI Components**: Angular Material & Tailwind CSS
+- **UI Components & Styling**: Angular Material & SCSS
 - **Real-Time Communication**: @microsoft/signalr
 - **HTTP Client**: Angular `provideHttpClient` with functional interceptors (JWT auth & error handling)
 
