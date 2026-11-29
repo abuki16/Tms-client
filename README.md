@@ -1,21 +1,33 @@
 # Training Management System (TMS) - Web Client
 
-A modern Single Page Application (SPA) built with Angular delivering dedicated role-based portals for Students, Instructors, Registrars, and Administrators.
+A modern Single Page Application (SPA) built with Angular delivering dedicated, role-based academic portals for Students, Instructors, Registrars, and Administrators.
 
-## Tech Stack
+## Architecture & Tech Stack
 
 - **Framework**: Angular (Standalone Components, Signals, Zoneless Change Detection)
-- **State Management**: Angular Signals & RxJS
-- **UI Components & Styling**: Angular Material & SCSS
-- **Real-Time Communication**: @microsoft/signalr
-- **HTTP Client**: Angular `provideHttpClient` with functional interceptors (JWT auth & error handling)
+- **State Management**: `@ngrx/signals` Signal Stores (`course.store.ts`, `enrollment.store.ts`) and reactive Angular Signals
+- **UI Components & Styling**: Angular Material (`@angular/material`, `@angular/cdk`) and custom modular SCSS (`src/styles.scss`)
+- **Real-Time LiveSync**: `@microsoft/signalr` client integration connecting to `/hubs/tms` for live gradebook and enrollment updates
+- **Routing & Security**: Functional `roleGuard` guards protecting role-specific portals; HTTP interceptors for automatic JWT Bearer token attachment and error handling
+- **Testing**:
+  - **Unit Tests**: Vitest with `jsdom` (`npm test`)
+  - **E2E Tests**: Playwright (`npm run e2e`)
 
-## Core Portals
+## Portals & Core Modules
 
-- **Student Portal**: Course browsing, enrollment requests, live grade reports, and certificate downloads.
-- **Instructor Portal**: Gradebook matrix with progressive score submission (Continuous, Midterm, Final) and student status tracking.
-- **Registrar Portal**: Enrollment review queue, capacity monitoring, and batch approvals.
-- **Admin Portal**: User management, course configuration, and academic audit logs.
+- **Student Portal (`/dashboard`, `/me`)**:
+  - Course discovery, prerequisite validation, and enrollment requests.
+  - Academic summary: Cumulative GPA calculation, credit progress, and course-by-course letter grades.
+  - Verifiable certificate downloads for certified course completions.
+- **Instructor Portal (`/instructor-dashboard`, `/instructor/grading`)**:
+  - Course gradebook matrix with progressive score submission (Continuous Assessment 20%, Midterm 30%, Final 50%).
+  - Real-time student grade calculation, score ceiling validation, and grade approval workflow.
+- **Registrar Portal (`/admin/registrar-analytics`, `/enrollments`)**:
+  - Student enrollment queue with seat capacity tracking and approval/rejection actions.
+  - Course registration statistics and academic analytics.
+- **Admin Portal (`/admin-dashboard`, `/admin/courses`, `/admin/users`, `/admin/certificates`)**:
+  - Comprehensive course catalog management (capacity, credits, course codes).
+  - User role provisioning (Student, Instructor, Admin) and academic certificate auditing.
 
 ## Getting Started
 
@@ -37,8 +49,8 @@ A modern Single Page Application (SPA) built with Angular delivering dedicated r
    npm install
    ```
 
-3. **Configure environment**:
-   Verify the API URL in `src/environments/environment.ts`:
+3. **Configure API Endpoint**:
+   Verify backend URL in `src/environments/environment.ts`:
    ```typescript
    export const environment = {
      production: false,
@@ -48,19 +60,24 @@ A modern Single Page Application (SPA) built with Angular delivering dedicated r
 
 4. **Start the development server**:
    ```bash
-   ng serve
+   npm start
    ```
-   Navigate to `http://localhost:4200/`. The application will automatically reload if you change any source files.
+   Navigate to `http://localhost:4200/`. The app will automatically reload when source files change.
 
-## Build
+## Testing & Quality
 
-To build the project for production:
-
-```bash
-ng build --configuration production
-```
-
-Build artifacts will be stored in the `dist/` directory.
+- **Unit tests**:
+  ```bash
+  npm test
+  ```
+- **End-to-end tests**:
+  ```bash
+  npm run e2e
+  ```
+- **Production build**:
+  ```bash
+  npm run build
+  ```
 
 ## License
 
